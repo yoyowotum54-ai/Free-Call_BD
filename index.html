@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FreeCall BD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050b16;color:#eef7ff;font-family:system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px}
+.phone{width:min(390px,100%);border:2px solid #17658c;border-radius:36px;padding:22px;background:linear-gradient(160deg,#10243d,#050a14);box-shadow:0 0 28px #087dbb88}
+h1{text-align:center;margin:4px 0;color:#70d8ff;letter-spacing:1px}.sub{text-align:center;color:#9cb6cc;font-size:13px;margin-bottom:20px}
+.display{background:#020812;border:1px solid #24516c;border-radius:18px;padding:18px;text-align:center;font-size:25px;min-height:64px;letter-spacing:2px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.pad button,.action{border:1px solid #27698b;background:#102b45;color:white;border-radius:16px;padding:15px;font-size:20px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions button{font-size:15px;background:#087d74}.actions button:last-child{background:#145b9a}
+.note{text-align:center;color:#91a9bd;font-size:12px;line-height:1.6;margin-top:18px}
+#msg{color:#8ce7ff;text-align:center;min-height:24px;font-size:13px}
+</style>
+</head>
+<body>
+<main class="phone">
+<h1>FreeCall BD</h1><div class="sub">সহজ ডায়ালার · Demo App</div>
+<div class="display" id="number" aria-live="polite"></div>
+<div class="pad">
+<button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+<button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+<button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+<button data-n="*">*</button><button data-n="0">0</button><button data-n="#">#</button>
+</div>
+<div class="actions"><button id="internet">Internet Call</button><button id="phonecall">Number Call</button></div>
+<p id="msg"></p>
+<div class="note">এটি একটি প্রোটোটাইপ। এখনো বাস্তব কল বা টাকা রিচার্জ করে না। সাধারণ মোবাইল নম্বরে কল চালু করতে অনুমোদিত টেলিকম/SIP সেবা ও ব্যাকএন্ড প্রয়োজন।</div>
+</main>
+<script>
+const display=document.getElementById('number'),msg=document.getElementById('msg');
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{display.textContent+=b.dataset.n;msg.textContent='';}));
+document.getElementById('internet').onclick=()=>msg.textContent='Internet Call: Demo only — voice service connected নয়।';
+document.getElementById('phonecall').onclick=()=>msg.textContent='Number Call: Demo only — telecom provider connected নয়।';
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
